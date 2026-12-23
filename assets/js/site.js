@@ -74,7 +74,7 @@
   var NAV = [["index.html", "Início", "inicio"], ["programa.html", "Programa", "programa"], ["oradores.html", "Oradores", "oradores"],
     ["premios.html", "Gala & Prémios", "premios"], ["lideres.html", "Líderes", "lideres"], ["https://clubgloballideres.org", "Clube", "clube"],
     ["noticias.html", "Notícias", "noticias"], ["parceiros.html", "Parceiros", "parceiros"], ["contacto.html", "Contacto", "contacto"]];
-  var NAV_FOOT = NAV.concat([["sobre.html", "Sobre", "sobre"], DEPOIS ? ["pre-reserva.html", "Pré-reserva " + G.proximoAno, "pre"] : ["bilhetes.html", "Bilhetes", "bilhetes"], ["distinguidos.html", "Serviços para distinguidos", "distinguidos"]]);
+  var NAV_FOOT = NAV.concat([["sobre.html", "Sobre", "sobre"], DEPOIS ? ["pre-reserva.html", "Pré-reserva " + G.proximoAno, "pre"] : ["bilhetes.html", "Bilhetes", "bilhetes"], ["galeria.html", "Galeria da Gala", "galeria"], ["distinguidos.html", "Serviços para distinguidos", "distinguidos"]]);
   var tel = (E.telefone || "").replace(/\s/g, "");
   var waLink = G.wa = "https://wa.me/" + (E.whatsapp || "");
   var head = (PREVIEW ? '<div class="preview-bar">Pré-visualização de alterações ainda não publicadas · <a href="?preview=0">Sair</a></div>' : "") +

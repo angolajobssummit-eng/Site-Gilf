@@ -101,6 +101,16 @@
     </div>
   </section>
 
+  <section class="sec">
+    <div class="wrap">
+      <div class="row-head">
+        <div class="head head--l rv"><span class="kicker">Gala 2026</span><h2>A Gala em imagens</h2><p>A noite de 17 de Dezembro no Hotel EPIC SANA.</p></div>
+        <a class="btn btn--line rv" href="galeria.html">Ver a galeria completa</a>
+      </div>
+      <div class="gal gal--home" id="galHome"></div>
+    </div>
+  </section>
+
   <section class="sec" id="newsSec" hidden>
     <div class="wrap">
       <div class="row-head">
@@ -166,6 +176,7 @@
 <script src="/api/dados"></script>
 <script>window.GILF || document.write('<script src="assets/dados.js"><\/script>');</script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/galeria.js"></script>
 <script>
 (function () {
   var G = GILF_UI, D = G.data, esc = G.esc;
@@ -194,6 +205,7 @@
   document.getElementById("fName").textContent = O.nome || "";
   document.getElementById("fRole").textContent = O.cargo || "";
   document.getElementById("fBio").textContent = O.bio || "";
+  GILF_GAL_RENDER(document.getElementById("galHome"), 6);
   document.getElementById("ctaWa").href = G.wa;
   [].forEach.call(document.querySelectorAll(".yrN"), function (e) { e.textContent = G.proximoAno; });
   if (G.depois) {
