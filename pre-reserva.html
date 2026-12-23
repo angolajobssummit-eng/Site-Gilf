@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pré-reserva 2027 · GiLF Angola</title>
+  <meta name="description" content="Pré-reserve o seu lugar na próxima edição do GiLF Angola — Fórum Global de Investimento e Liderança e Gala Prémios Líderes Angola. Gratuito e sem compromisso.">
+  <meta property="og:title" content="Pré-reserva 2027 · GiLF Angola">
+  <meta property="og:description" content="Pré-reserve o seu lugar na próxima edição do GiLF Angola — Fórum Global de Investimento e Liderança e Gala Prémios Líderes Angola. Gratuito e sem compromisso.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#15100a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="pre">
+<main id="main">
+  <section class="phero dark dots" data-waves>
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Início</a> / Pré-reserva <span class="yr"></span></div>
+      <span class="kicker">Próxima edição</span>
+      <h1>Garanta já o seu lugar no GiLF <span class="yr">2027</span></h1>
+      <p id="txt">Quem pré-reserva agora fica à frente na fila: lugar garantido antes da abertura ao público, condições de pré-reserva e prioridade na escolha de mesa para a Gala.</p>
+      <div class="actions" style="margin-top:28px"><a class="btn btn--gold" href="#reserva">Fazer pré-reserva</a><a class="btn btn--ghost" href="parceiros.html#proposta">Ser patrocinador</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head rv"><span class="kicker">Escolha o seu formato</span><h2>Bilhetes da edição <span class="yr"></span></h2><p>Os valores da nova edição são anunciados pela Comissão Organizadora. A pré-reserva não tem custo e garante-lhe as condições de lançamento.</p></div>
+      <div class="tiers" id="tickets"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper">
+    <div class="wrap">
+      <div class="head rv"><span class="kicker">Para empresas e instituições</span><h2>Mais do que um bilhete</h2></div>
+      <div class="next rv">
+        <a href="#reserva" data-pick="Mesa corporativa (Gala)"><span class="kicker">Gala</span><h3>Mesa corporativa</h3><p>Uma mesa completa na Gala para a sua equipa, clientes ou parceiros, com a marca da empresa na mesa.</p><span class="arrow-link">Pré-reservar mesa <span data-ic="arrow"></span></span></a>
+        <a href="#reserva" data-pick="Grupo / delegação"><span class="kicker">Fórum + Gala</span><h3>Grupos e delegações</h3><p>Bilhetes para equipas, associações e delegações, com facturação única e lugares juntos.</p><span class="arrow-link">Pedir proposta <span data-ic="arrow"></span></span></a>
+        <a class="next--feat" href="parceiros.html#proposta"><span class="kicker">Patrocínio</span><h3>Pacotes de patrocínio</h3><p>Do Apoio ao Diamante: palco, convites VIP, stand e presença em todos os canais do GiLF.</p><span class="arrow-link">Ver pacotes <span data-ic="arrow"></span></span></a>
+        <a href="premios.html"><span class="kicker">Prémios Líderes Angola</span><h3>Indicar um líder</h3><p>Conhece uma personalidade ou instituição que merece ser distinguida? Indique-a para a próxima Gala.</p><span class="arrow-link">Ver os distinguidos <span data-ic="arrow"></span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reserva">
+    <div class="wrap split split--top">
+      <div class="rv">
+        <div class="head head--l"><span class="kicker">Pré-reserva gratuita</span><h2>Reserve sem pagar agora</h2></div>
+        <p class="lead">Deixe os seus dados. Recebe um código de pré-reserva e a Comissão Organizadora contacta-o quando a data, o local e os valores da edição <span class="yr"></span> forem anunciados, antes da venda ao público.</p>
+        <ul class="checks" style="margin-top:20px">
+          <li>Lugar garantido antes da abertura ao público</li>
+          <li>Condições de pré-reserva, comunicadas primeiro a si</li>
+          <li>Prioridade na escolha de mesa na Gala</li>
+          <li>Sem compromisso: pode desistir a qualquer momento</li>
+        </ul>
+      </div>
+      <form class="form rv" id="preForm" data-form="GiLF 2027 — Pré-reserva" novalidate>
+        <div class="form__row">
+          <label class="field">Nome completo *<input name="nome" required autocomplete="name"></label>
+          <label class="field">Telefone / WhatsApp *<input name="telefone" type="tel" required autocomplete="tel"></label>
+        </div>
+        <div class="form__row">
+          <label class="field">E-mail<input name="email" type="email" autocomplete="email"></label>
+          <label class="field">Empresa / Instituição<input name="empresa" autocomplete="organization"></label>
+        </div>
+        <div class="form__row">
+          <label class="field">Interesse<select name="ingresso" id="tSel" data-qs="ingresso"></select></label>
+          <label class="field">Quantidade de lugares<input name="quantidade" type="number" min="1" value="1"></label>
+        </div>
+        <label class="field"><span>Esteve no GiLF <span class="yr0"></span>?</span><select name="participou"><option value="">—</option><option>Sim, no Fórum</option><option>Sim, na Gala</option><option>Sim, no dia completo</option><option>Fui distinguido(a) / orador(a)</option><option>Não, será a primeira vez</option></select></label>
+        <label class="field">Observações<textarea name="obs" rows="3" placeholder="Facturação, mesa para empresa, número de pessoas…"></textarea></label>
+        <div class="form__btns">
+          <button class="btn btn--wa" type="submit" data-via="wa">Pré-reservar por WhatsApp</button>
+          <button class="btn btn--dark" type="submit" data-via="email">Pré-reservar por e-mail</button>
+        </div>
+        <p class="form__status" role="status"></p>
+        <p class="form__legal">Os seus dados são usados apenas para gerir a sua pré-reserva no GiLF Angola.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/api/dados"></script>
+<script>window.GILF || document.write('<script src="assets/dados.js"><\/script>');</script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var G = GILF_UI, D = G.data, esc = G.esc, $ = function (i) { return document.getElementById(i); };
+  document.querySelectorAll(".yr").forEach(function (e) { e.textContent = G.proximoAno; });
+  document.querySelectorAll(".yr0").forEach(function (e) { e.textContent = G.ano; });
+  document.title = "Pré-reserva " + G.proximoAno + " · GiLF Angola";
+  var T = (D.ingressos || {}), tipos = T.tipos || [];
+  $("tickets").innerHTML = tipos.map(function (t) {
+    return '<article class="tier rv' + (t.destaque ? " tier--feat" : "") + '">' + (t.destaque ? '<span class="tier__badge">Mais procurado</span>' : "") +
+      "<h3>" + esc(t.nome) + '</h3><div class="tier__sub">' + esc(t.subtitulo) + '</div><div class="tier__price">' + esc(T.precoPre || "Valor a anunciar") + "</div><ul>" +
+      (t.itens || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul><a class="btn ' + (t.destaque ? "btn--gold" : "btn--line") + ' btn--block" href="?ingresso=' + encodeURIComponent(t.nome) + '#reserva">Pré-reservar</a></article>';
+  }).join("");
+  var ops = tipos.map(function (t) { return t.nome; }).concat(["Mesa corporativa (Gala)", "Grupo / delegação", "Patrocínio"]);
+  $("tSel").innerHTML = ops.map(function (n, i) { return '<option value="' + esc(n) + '"' + ((tipos[i] || {}).destaque ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("");
+  $("preForm").setAttribute("data-form", "GiLF " + G.proximoAno + " — Pré-reserva");
+  document.querySelectorAll("[data-pick]").forEach(function (a) { a.addEventListener("click", function () { $("tSel").value = a.getAttribute("data-pick"); }); });
+  G.ready();
+})();
+</script>
+</body>
+</html>

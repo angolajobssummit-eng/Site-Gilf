@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Serviços para distinguidos · Prémios Líderes Angola</title>
+  <meta name="description" content="Fotografias oficiais, vídeo da distinção, certificado, kit de comunicação e perfil em destaque para os distinguidos dos Prémios Líderes Angola.">
+  <meta property="og:title" content="Serviços para distinguidos · Prémios Líderes Angola">
+  <meta property="og:description" content="Fotografias oficiais, vídeo da distinção, certificado, kit de comunicação e perfil em destaque para os distinguidos dos Prémios Líderes Angola.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#15100a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="distinguidos">
+<main id="main">
+  <section class="phero dark dots" data-waves>
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Início</a> / Serviços para distinguidos</div>
+      <span class="kicker">Prémios Líderes Angola <span class="yr0"></span></span>
+      <h1>Eternize a sua distinção</h1>
+      <p>Para personalidades, instituições e oradores distinguidos na Gala: fotografias oficiais, vídeo do momento, peças para comunicação e destaque nos canais do GiLF.</p>
+      <div class="actions" style="margin-top:28px"><a class="btn btn--gold" href="#pedido">Fazer pedido</a><a class="btn btn--ghost" href="premios.html">Ver os distinguidos</a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head rv"><span class="kicker">Serviços</span><h2>O que pode encomendar</h2><p>Valores sob consulta. Peça o que precisa e a Comissão Organizadora envia-lhe a proposta.</p></div>
+      <div class="svc" id="svc"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper">
+    <div class="wrap">
+      <div class="cta dark rv">
+        <div><span class="kicker">Club Global de Líderes</span><h2>A distinção é o início</h2><p>Distinguidos e oradores do GiLF podem candidatar-se ao Club Global de Líderes: encontros restritos, oportunidades de negócio e presença nas delegações internacionais.</p></div>
+        <div class="actions"><a class="btn btn--gold" href="https://clubgloballideres.org/#/adesao" target="_blank" rel="noopener">Candidatar-me ao Clube</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pedido">
+    <div class="wrap split split--top">
+      <div class="rv">
+        <div class="head head--l"><span class="kicker">Pedido</span><h2>Encomende os seus serviços</h2></div>
+        <p class="lead">Indique quem foi distinguido e o que pretende. Recebe um código de pedido; a Comissão Organizadora confirma o valor, o prazo de entrega e os dados para pagamento.</p>
+      </div>
+      <form class="form rv" data-form="Prémios Líderes Angola — Pedido de serviços para distinguido" novalidate>
+        <div class="form__row">
+          <label class="field">Nome de quem pede *<input name="nome" required autocomplete="name"></label>
+          <label class="field">Telefone / WhatsApp *<input name="telefone" type="tel" required autocomplete="tel"></label>
+        </div>
+        <div class="form__row">
+          <label class="field">E-mail<input name="email" type="email" autocomplete="email"></label>
+          <label class="field">Distinguido(a) / Instituição *<input name="distinguido" required list="dList" data-qs="distinguido"></label>
+        </div>
+        <datalist id="dList"></datalist>
+        <fieldset class="field"><span>Serviços pretendidos *</span><div class="checkgrid" id="svcChecks"></div></fieldset>
+        <input type="hidden" name="servicos" id="svcHidden" required>
+        <label class="field">Observações<textarea name="obs" rows="3" placeholder="Quantidades, formato, facturação, prazo…"></textarea></label>
+        <div class="form__btns">
+          <button class="btn btn--wa" type="submit" data-via="wa">Pedir por WhatsApp</button>
+          <button class="btn btn--dark" type="submit" data-via="email">Pedir por e-mail</button>
+        </div>
+        <p class="form__status" role="status"></p>
+        <p class="form__legal">Os seus dados são usados apenas para tratar o seu pedido.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/api/dados"></script>
+<script>window.GILF || document.write('<script src="assets/dados.js"><\/script>');</script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var G = GILF_UI, D = G.data, esc = G.esc, $ = function (i) { return document.getElementById(i); };
+  document.querySelectorAll(".yr0").forEach(function (e) { e.textContent = G.ano; });
+  var S = (D.servicosDistinguidos && D.servicosDistinguidos.length) ? D.servicosDistinguidos : [
+    { nome: "Fotografias oficiais", texto: "As fotografias do seu momento em palco e com o troféu, em alta resolução, prontas para imprensa e redes sociais.", preco: "" },
+    { nome: "Vídeo da distinção", texto: "O vídeo do momento em que foi chamado ao palco, editado com a identidade dos Prémios Líderes Angola.", preco: "" },
+    { nome: "Certificado e réplica", texto: "Certificado emoldurado e réplica do troféu para o escritório, a sede ou a família.", preco: "" },
+    { nome: "Kit de comunicação", texto: "Nota de imprensa, peças para redes sociais e o selo «Distinguido Prémios Líderes Angola» para usar na sua comunicação.", preco: "" },
+    { nome: "Perfil em destaque", texto: "Perfil completo no site do GiLF, com fotografia, percurso e o motivo da distinção, partilhado nas redes do GiLF.", preco: "" },
+    { nome: "Entrevista e reportagem", texto: "Entrevista em vídeo ou reportagem sobre o seu percurso e a sua instituição, para divulgação nos canais do GiLF.", preco: "" }
+  ];
+  $("svc").innerHTML = S.map(function (s, i) {
+    return '<article class="rv"><span class="svc__ic">' + (i + 1) + "</span><h3>" + esc(s.nome) + "</h3><p>" + esc(s.texto) + '</p><div class="tier__price">' + esc(s.preco || "Sob consulta") + '</div><a class="btn btn--line btn--sm" href="#pedido" data-svc="' + esc(s.nome) + '">Pedir</a></article>';
+  }).join("");
+  $("svcChecks").innerHTML = S.map(function (s) { return '<label class="check"><input type="checkbox" value="' + esc(s.nome) + '"> ' + esc(s.nome) + "</label>"; }).join("");
+  var sync = function () { $("svcHidden").value = [].slice.call(document.querySelectorAll("#svcChecks input:checked")).map(function (c) { return c.value; }).join(", "); };
+  $("svcChecks").addEventListener("change", sync);
+  document.querySelectorAll("[data-svc]").forEach(function (a) { a.addEventListener("click", function () {
+    document.querySelectorAll("#svcChecks input").forEach(function (c) { if (c.value === a.getAttribute("data-svc")) c.checked = true; }); sync(); }); });
+  var nomes = {};
+  ((D.premios || {}).categorias || []).forEach(function (c) { (c.distinguidos || c.nomeados || []).forEach(function (n) { var x = typeof n === "string" ? n : (n && (n.nome || n.titulo)); if (x) nomes[x] = 1; }); });
+  $("dList").innerHTML = Object.keys(nomes).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join("");
+  G.ready();
+})();
+</script>
+</body>
+</html>

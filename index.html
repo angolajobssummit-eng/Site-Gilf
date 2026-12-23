@@ -35,7 +35,7 @@
           <div class="fact" data-ic="ticket"><span><small>Gala</small><span data-bind="evento.horarioGala">19h00 – 23h00</span></span></div>
         </div>
         <div class="actions rv d3">
-          <a class="btn btn--gold" href="bilhetes.html">Comprar bilhete</a>
+          <a class="btn btn--gold" id="heroCta" href="bilhetes.html">Comprar bilhete</a>
           <a class="btn btn--ghost" href="programa.html">Ver o programa</a>
         </div>
         <div class="countdown rv d3" data-countdown aria-label="Contagem decrescente para o evento"></div>
@@ -121,6 +121,19 @@
   </section>
 
   <section class="sec sec--paper">
+    <div class="wrap">
+      <div class="head rv"><span class="kicker">Continue connosco</span><h2>O GiLF não acaba na Gala</h2><p>Reserve a próxima edição, associe a sua marca, celebre a sua distinção e encontre os líderes durante todo o ano.</p></div>
+      <div class="next rv">
+        <a class="next--feat" href="pre-reserva.html"><span class="kicker">Próxima edição</span><h3>Pré-reserva <span class="yrN">2027</span></h3><p>Lugar garantido antes da venda ao público. Gratuito e sem compromisso.</p><span class="arrow-link">Pré-reservar <span data-ic="arrow"></span></span></a>
+        <a href="parceiros.html#patrocinio"><span class="kicker">Marcas e instituições</span><h3>Patrocínio</h3><p>Pacotes do Apoio ao Diamante: palco, convites VIP, stand e presença em todos os canais.</p><span class="arrow-link">Pedir o dossiê <span data-ic="arrow"></span></span></a>
+        <a href="distinguidos.html"><span class="kicker">Prémios Líderes Angola</span><h3>Serviços para distinguidos</h3><p>Fotografias oficiais, vídeo da distinção, certificado e kit de comunicação.</p><span class="arrow-link">Ver serviços <span data-ic="arrow"></span></span></a>
+        <a href="https://clubgloballideres.org" target="_blank" rel="noopener"><span class="kicker">Todo o ano</span><h3>Club Global de Líderes</h3><p>Encontros restritos, oportunidades de negócio e delegações internacionais.</p><span class="arrow-link">Candidatar-me <span data-ic="arrow"></span></span></a>
+      </div>
+      <p class="center mt" style="font-size:.92rem">Organiza encontros, conferências ou capítulos? Conheça o <a href="https://gilf-evento.com" target="_blank" rel="noopener"><b>GiLF Eventos</b></a>, a plataforma de eventos da comunidade GiLF.</p>
+    </div>
+  </section>
+
+  <section class="sec">
     <div class="wrap founder">
       <div class="founder__ph rv"><img id="fPhoto" src="assets/img/pessoas/david-moma.jpg" alt="David Moma" loading="lazy"></div>
       <div class="rv d1">
@@ -144,8 +157,8 @@
   <section class="sec" style="padding-top:0">
     <div class="wrap">
       <div class="cta dark rv">
-        <div><span class="kicker">Lugares limitados</span><h2>O teu lugar entre líderes</h2><p>Bilhetes para o Fórum, para a Gala & Jantar ou para o dia completo — reserve directamente com a Comissão Organizadora.</p></div>
-        <div class="actions"><a class="btn btn--gold" href="bilhetes.html">Comprar bilhete</a><a class="btn btn--ghost" id="ctaWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+        <div id="ctaBox"><span class="kicker">Lugares limitados</span><h2>O teu lugar entre líderes</h2><p>Bilhetes para o Fórum, para a Gala & Jantar ou para o dia completo — reserve directamente com a Comissão Organizadora.</p></div>
+        <div class="actions"><a class="btn btn--gold" id="ctaBuy" href="bilhetes.html">Comprar bilhete</a><a class="btn btn--ghost" id="ctaWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
       </div>
     </div>
   </section>
@@ -182,6 +195,12 @@
   document.getElementById("fRole").textContent = O.cargo || "";
   document.getElementById("fBio").textContent = O.bio || "";
   document.getElementById("ctaWa").href = G.wa;
+  [].forEach.call(document.querySelectorAll(".yrN"), function (e) { e.textContent = G.proximoAno; });
+  if (G.depois) {
+    var hc = document.getElementById("heroCta"); hc.href = G.cta[0]; hc.textContent = G.cta[1];
+    var cb = document.getElementById("ctaBuy"); cb.href = G.cta[0]; cb.textContent = G.cta[1];
+    document.getElementById("ctaBox").innerHTML = '<span class="kicker">Edição ' + esc(G.proximoAno) + '</span><h2>Esteja na primeira fila do próximo GiLF</h2><p>A pré-reserva é gratuita e garante-lhe lugar antes da venda ao público, com as condições de lançamento.</p>';
+  }
   G.ready();
 })();
 </script>

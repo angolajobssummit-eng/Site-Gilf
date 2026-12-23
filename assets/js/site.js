@@ -60,25 +60,34 @@
     if (v !== "" && v != null) el.textContent = v;
   });
 
+  /* ---------- post-event mode: switches on by itself the day after the event ---------- */
+  var INICIO = new Date(E.inicio || "2026-12-17T08:30:00+01:00");
+  var DEPOIS = G.depois = !isNaN(INICIO) && Date.now() > INICIO.getTime() + 18 * 3600e3;
+  var ANO = String((D.edicaoActual || {}).ano || INICIO.getFullYear() || 2026);
+  G.ano = ANO; G.proximoAno = String(+ANO + 1);
+  var CTA = DEPOIS ? ["pre-reserva.html", "Pré-reserva " + G.proximoAno] : ["bilhetes.html", "Comprar bilhete"];
+  G.cta = CTA;
+  G.LINKS = { clube: "https://clubgloballideres.org", eventos: "https://gilf-evento.com" };
+
   /* ---------- layout ---------- */
   var page = document.body.getAttribute("data-page") || "";
   var NAV = [["index.html", "Início", "inicio"], ["programa.html", "Programa", "programa"], ["oradores.html", "Oradores", "oradores"],
     ["premios.html", "Gala & Prémios", "premios"], ["lideres.html", "Líderes", "lideres"], ["https://clubgloballideres.org", "Clube", "clube"],
     ["noticias.html", "Notícias", "noticias"], ["parceiros.html", "Parceiros", "parceiros"], ["contacto.html", "Contacto", "contacto"]];
-  var NAV_FOOT = NAV.concat([["sobre.html", "Sobre", "sobre"], ["bilhetes.html", "Bilhetes", "bilhetes"]]);
+  var NAV_FOOT = NAV.concat([["sobre.html", "Sobre", "sobre"], DEPOIS ? ["pre-reserva.html", "Pré-reserva " + G.proximoAno, "pre"] : ["bilhetes.html", "Bilhetes", "bilhetes"], ["distinguidos.html", "Serviços para distinguidos", "distinguidos"]]);
   var tel = (E.telefone || "").replace(/\s/g, "");
   var waLink = G.wa = "https://wa.me/" + (E.whatsapp || "");
   var head = (PREVIEW ? '<div class="preview-bar">Pré-visualização de alterações ainda não publicadas · <a href="?preview=0">Sair</a></div>' : "") +
     '<a class="skip" href="#main">Saltar para o conteúdo</a>' +
-    (E.aviso ? '<div class="notice">' + esc(E.aviso) + "</div>" : "") +
+    (E.aviso ? '<div class="notice">' + esc(E.aviso) + "</div>" : DEPOIS && page !== "pre" ? '<div class="notice notice--gold">Obrigado a todos os que fizeram o GiLF Angola ' + esc(ANO) + '. <a href="pre-reserva.html">Pré-reserva para ' + esc(G.proximoAno) + " aberta →</a></div>" : "") +
     '<div class="topbar"><div class="wrap"><div class="topbar__g"><span>' + esc(E.dataTexto) + " · " + esc(E.local) + ", Luanda</span>" +
     '<span class="topbar__x">' + esc(E.tema) + '</span></div><div class="topbar__g"><a href="tel:' + esc(tel) + '">' + esc(E.telefone) + "</a>" +
     '<a class="topbar__x" href="mailto:' + esc(E.email) + '">' + esc(E.email) + "</a></div></div></div>" +
     '<header class="header" id="hdr"><div class="wrap header__in">' +
     '<a class="logo" href="index.html" aria-label="GiLF Angola — início"><img src="assets/img/logos/gilf-lockup.png" alt="GiLF Angola — Fórum Global de Investimento e Liderança Angola 2026" width="472" height="121"></a>' +
     '<nav class="menu" id="menu" aria-label="Principal">' + NAV.map(function (n) { return '<a href="' + n[0] + '"' + (/^https?:/.test(n[0]) ? ' target="_blank" rel="noopener"' : "") + (page === n[2] ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") +
-    '<a class="menu__entrar" href="/admin">Entrar</a><a class="btn btn--gold" href="bilhetes.html">Comprar bilhete</a></nav>' +
-    '<div class="header__cta"><a class="btn btn--line btn--sm header__entrar" href="/admin" title="Entrar na área de gestão" aria-label="Entrar">' + ic("user") + 'Entrar</a><a class="btn btn--gold btn--sm" href="bilhetes.html">Comprar bilhete</a>' +
+    '<a class="menu__entrar" href="/admin">Entrar</a><a class="btn btn--gold" href="' + CTA[0] + '">' + CTA[1] + "</a></nav>" +
+    '<div class="header__cta"><a class="btn btn--line btn--sm header__entrar" href="/admin" title="Entrar na área de gestão" aria-label="Entrar">' + ic("user") + 'Entrar</a><a class="btn btn--gold btn--sm" href="' + CTA[0] + '">' + CTA[1] + "</a>" +
     '<button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button></div></div></header>';
   document.body.insertAdjacentHTML("afterbegin", head);
 
@@ -94,6 +103,7 @@
     (E.telefone2 ? '<li><a href="tel:' + esc(E.telefone2.replace(/\s/g, "")) + '">' + esc(E.telefone2) + "</a></li>" : "") +
     '<li><a href="mailto:' + esc(E.email) + '">' + esc(E.email) + '</a></li><li><a href="' + waLink + '" target="_blank" rel="noopener">WhatsApp</a></li></ul>' +
     '<div class="footer__org"><span><img src="assets/img/logos/luadeira.png" alt="Lua-Deira Digital Angola" loading="lazy"></span><span><img src="assets/img/logos/jldi.png" alt="JLDI" loading="lazy"></span></div></div></div>' +
+    '<div class="footer__eco"><span>Também da Luadeira Digital Angola</span><a href="' + G.LINKS.clube + '" target="_blank" rel="noopener"><b>Club Global de Líderes</b><small>Adesão de membros</small></a><a href="' + G.LINKS.eventos + '" target="_blank" rel="noopener"><b>GiLF Eventos</b><small>Encontros todo o ano</small></a><a href="distinguidos.html"><b>Serviços para distinguidos</b><small>Certificados, fotos e vídeo</small></a></div>' +
     '<div class="footer__bar"><span>© 2026 GiLF Angola · Organização: Luadeira Digital Angola &amp; JLDI · <a href="admin/" rel="nofollow" style="color:inherit;opacity:.6">Área reservada</a></span><span>' + esc(E.site) + "</span></div></div></footer>" +
     '<a class="wa-float" href="' + waLink + '" target="_blank" rel="noopener" aria-label="Falar connosco no WhatsApp">' + WA + "</a>" +
     '<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName"><div class="modal__box"><button class="modal__close" aria-label="Fechar">×</button><div class="modal__ph" id="mPh"></div><div class="modal__body" id="mBody"></div></div></div>';
@@ -109,6 +119,7 @@
 
   /* ---------- countdown ---------- */
   $$("[data-countdown]").forEach(function (cd) {
+    if (DEPOIS) { cd.className = "thanks rv in"; cd.innerHTML = "<b>Obrigado, Luanda!</b><span>A edição " + esc(ANO) + " terminou. A pré-reserva para " + esc(G.proximoAno) + " já está aberta.</span>"; return; }
     var target = new Date(E.inicio || "2026-12-17T08:30:00+01:00");
     cd.innerHTML = ["dias", "horas", "min", "seg"].map(function (l) { return "<div><b>--</b><small>" + l + "</small></div>"; }).join("");
     var bs = $$("b", cd), pad = function (n) { return (n < 10 ? "0" : "") + n; };

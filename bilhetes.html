@@ -82,6 +82,11 @@
   var G = GILF_UI, D = G.data, esc = G.esc, $ = function (i) { return document.getElementById(i); };
   var T = D.ingressos || {};
   if (T.texto) $("txt").textContent = T.texto;
+  if (G.depois) {
+    $("txt").textContent = "A edição " + G.ano + " já se realizou. Obrigado a todos! A pré-reserva para " + G.proximoAno + " está aberta: gratuita e sem compromisso.";
+    $("waBig").textContent = "Pré-reserva " + G.proximoAno; $("waBig").className = "btn btn--gold"; $("waBig").href = "pre-reserva.html"; $("waBig").removeAttribute("target");
+    document.querySelector('[data-form]').setAttribute("data-form", "GiLF " + G.proximoAno + " — Pré-reserva (via página de bilhetes)");
+  }
   $("waBig").href = G.wa + "?text=" + encodeURIComponent("Olá! Quero comprar bilhete para o GiLF Angola 2026.");
   $("tickets").innerHTML = (T.tipos || []).map(function (t) {
     return '<article class="tier rv' + (t.destaque ? " tier--feat" : "") + '">' + (t.destaque ? '<span class="tier__badge">Recomendado</span>' : "") +
