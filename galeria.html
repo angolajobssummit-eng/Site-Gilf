@@ -29,7 +29,10 @@
     </div>
   </section>
   <section class="sec">
-    <div class="wrap"><div class="gal" id="gal"></div></div>
+    <div class="wrap">
+      <div class="tabs-wrap"><div class="tabs" role="tablist" style="margin-bottom:26px"><button class="tab" data-g="" role="tab" aria-selected="true">Todas</button><button class="tab" data-g="premios" role="tab" aria-selected="false">Prémios</button><button class="tab" data-g="passadeira" role="tab" aria-selected="false">Passadeira vermelha</button></div></div>
+      <div class="gal" id="gal"></div>
+    </div>
   </section>
   <section class="sec" style="padding-top:0">
     <div class="wrap">
@@ -45,7 +48,12 @@
 <script src="assets/js/site.js"></script>
 <script src="assets/js/galeria.js"></script>
 <script>
-(function () { GILF_GAL_RENDER(document.getElementById("gal")); GILF_UI.ready(); })();
+(function () {
+  var el = document.getElementById("gal"), tabs = document.querySelectorAll(".tab[data-g]");
+  GILF_GAL_RENDER(el);
+  tabs.forEach(function (t) { t.addEventListener("click", function () { tabs.forEach(function (x) { x.setAttribute("aria-selected", String(x === t)); }); GILF_GAL_RENDER(el, 0, t.getAttribute("data-g")); }); });
+  GILF_UI.ready();
+})();
 </script>
 </body>
 </html>

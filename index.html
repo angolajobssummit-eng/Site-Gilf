@@ -46,6 +46,16 @@
 
   <div class="stats" id="stats"></div>
 
+  <section class="sec dark" id="prox" hidden style="background:#120d07">
+    <div class="wrap">
+      <div class="row-head">
+        <div class="head head--l rv"><span class="kicker">GiLF <span class="yrN">2027</span> · 3 edições · 3 países</span><h2>O GiLF leva Angola ao mundo</h2><p id="horProx"></p></div>
+        <div class="actions rv"><a class="btn btn--gold" href="pre-reserva.html">Pré-reserva</a><a class="btn btn--ghost" href="indicacoes.html">Indicar um líder</a></div>
+      </div>
+      <div id="edsHome"></div>
+    </div>
+  </section>
+
   <section class="sec sec--paper">
     <div class="wrap split">
       <div class="rv">
@@ -134,7 +144,7 @@
     <div class="wrap">
       <div class="head rv"><span class="kicker">Continue connosco</span><h2>O GiLF não acaba na Gala</h2><p>Reserve a próxima edição, associe a sua marca, celebre a sua distinção e encontre os líderes durante todo o ano.</p></div>
       <div class="next rv">
-        <a class="next--feat" href="pre-reserva.html"><span class="kicker">Próxima edição</span><h3>Pré-reserva <span class="yrN">2027</span></h3><p>Lugar garantido antes da venda ao público. Gratuito e sem compromisso.</p><span class="arrow-link">Pré-reservar <span data-ic="arrow"></span></span></a>
+        <a class="next--feat" href="pre-reserva.html"><span class="kicker">Próxima edição</span><h3>Pré-reserva <span class="yrN">2027</span></h3><p>Dubai, Lisboa e Luanda. Lugar garantido antes da venda ao público, gratuito e sem compromisso.</p><span class="arrow-link">Pré-reservar <span data-ic="arrow"></span></span></a>
         <a href="parceiros.html#patrocinio"><span class="kicker">Marcas e instituições</span><h3>Patrocínio</h3><p>Pacotes do Apoio ao Diamante: palco, convites VIP, stand e presença em todos os canais.</p><span class="arrow-link">Pedir o dossiê <span data-ic="arrow"></span></span></a>
         <a href="distinguidos.html"><span class="kicker">Prémios Líderes Angola</span><h3>Serviços para distinguidos</h3><p>Fotografias oficiais, vídeo da distinção, certificado e kit de comunicação.</p><span class="arrow-link">Ver serviços <span data-ic="arrow"></span></span></a>
         <a href="https://clubgloballideres.org" target="_blank" rel="noopener"><span class="kicker">Todo o ano</span><h3>Club Global de Líderes</h3><p>Encontros restritos, oportunidades de negócio e delegações internacionais.</p><span class="arrow-link">Candidatar-me <span data-ic="arrow"></span></span></a>
@@ -205,7 +215,8 @@
   document.getElementById("fName").textContent = O.nome || "";
   document.getElementById("fRole").textContent = O.cargo || "";
   document.getElementById("fBio").textContent = O.bio || "";
-  GILF_GAL_RENDER(document.getElementById("galHome"), 6);
+  GILF_GAL_RENDER(document.getElementById("galHome"), 6, "premios");
+  if (G.depois) { document.getElementById("prox").hidden = false; document.getElementById("edsHome").innerHTML = G.edicoesHTML(true); document.getElementById("horProx").textContent = G.HORARIO_PROX + " em cada edição."; }
   document.getElementById("ctaWa").href = G.wa;
   [].forEach.call(document.querySelectorAll(".yrN"), function (e) { e.textContent = G.proximoAno; });
   if (G.depois) {

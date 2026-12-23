@@ -10,6 +10,7 @@
     { f: "franco-mufinda", t: "Franco Mufinda", s: "Líderes da Saúde e Bem-Estar" },
     { f: "reinaldo-viriato", t: "Reinaldo de Sousa Viriato", s: "Líderes da Tecnologia, Inovação e Economia Digital" },
     { f: "mzee-fula-ngenge", t: "M'zée Fula-Ngenge", s: "Líderes da Diplomacia e Cooperação Internacional" },
+    { f: "deep-ocean", t: "Deep Ocean", s: "Distinguida na Gala", o: 1 },
     { f: "grupo-opaia", t: "Grupo Opaia", s: "Empresa Privada do Ano" },
     { f: "grupo-omatapalo", t: "Grupo Omatapalo", s: "Empresa Privada do Ano" },
     { f: "nadia-evora", t: "Nádia Évora", s: "Distinguida na Gala" },
@@ -19,13 +20,17 @@
     { f: "entrega-premio", t: "Entrega de prémio", s: "Gala Prémios Líderes Angola 2026" },
     { f: "momento-musical", t: "Momento musical", s: "Gala Prémios Líderes Angola 2026" }
   ];
+  F.forEach(function (x) { x.g = "premios"; });
+  for (var k = 1; k <= 9; k++) F.push({ f: "passadeira-" + k, t: "Passadeira vermelha", s: "Convidados da Gala · Hotel EPIC SANA", g: "passadeira", o: k === 2 ? 0 : 1 });
+  var VIS = F;
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  window.GILF_GAL_RENDER = function (el, n) {
-    var L = n ? F.slice(0, n) : F;
+  window.GILF_GAL_RENDER = function (el, n, grupo) {
+    var L = F.filter(function (x) { return !grupo || x.g === grupo; }); if (n) L = L.slice(0, n);
+    el._L = L;
     el.innerHTML = L.map(function (x, i) {
-      return '<button type="button" class="gal__i rv" data-i="' + i + '"><img src="' + B + x.f + '-p.jpg" alt="' + esc(x.t + " — " + x.s) + '" loading="lazy" width="640" height="427"><span><b>' + esc(x.t) + "</b><small>" + esc(x.s) + "</small></span></button>";
+      return '<button type="button" class="gal__i rv in' + (x.o ? " gal__i--v" : "") + '" data-i="' + i + '"><img src="' + B + x.f + '-p.jpg" alt="' + esc(x.t + " — " + x.s) + '" loading="lazy" width="640" height="427"><span><b>' + esc(x.t) + "</b><small>" + esc(x.s) + "</small></span></button>";
     }).join("");
-    el.addEventListener("click", function (e) { var b = e.target.closest(".gal__i"); if (b) abrir(+b.getAttribute("data-i")); });
+    if (!el._ok) { el._ok = 1; el.addEventListener("click", function (e) { var b = e.target.closest(".gal__i"); if (b) { VIS = el._L; abrir(+b.getAttribute("data-i")); } }); }
   };
   var lb, cur = 0;
   function abrir(i) {
@@ -38,6 +43,6 @@
     }
     mostrar(i); lb.classList.add("on"); document.body.style.overflow = "hidden"; lb.querySelector(".lb__x").focus();
   }
-  function mostrar(i) { cur = (i + F.length) % F.length; var x = F[cur]; var im = lb.querySelector("img"); im.src = B + x.f + ".jpg"; im.alt = x.t + " — " + x.s; lb.querySelector("figcaption").innerHTML = "<b>" + esc(x.t) + "</b> · " + esc(x.s) + ' <span>' + (cur + 1) + " / " + F.length + "</span>"; }
+  function mostrar(i) { cur = (i + VIS.length) % VIS.length; var x = VIS[cur]; var im = lb.querySelector("img"); im.src = B + x.f + ".jpg"; im.alt = x.t + " — " + x.s; lb.querySelector("figcaption").innerHTML = "<b>" + esc(x.t) + "</b> · " + esc(x.s) + ' <span>' + (cur + 1) + " / " + VIS.length + "</span>"; }
   function fechar() { lb.classList.remove("on"); document.body.style.overflow = ""; }
 })();

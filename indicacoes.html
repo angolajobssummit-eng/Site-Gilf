@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indicações · Prémios Líderes Angola 2027</title>
+  <meta name="description" content="Indique uma personalidade ou instituição para os Prémios Líderes Angola 2027: GiLF Dubai, GiLF Portugal (Lisboa) e GiLF Angola (Luanda).">
+  <meta property="og:title" content="Indicações · Prémios Líderes Angola 2027">
+  <meta property="og:description" content="Indique uma personalidade ou instituição para os Prémios Líderes Angola 2027: GiLF Dubai, GiLF Portugal (Lisboa) e GiLF Angola (Luanda).">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#15100a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="indicacoes">
+<main id="main">
+  <section class="phero dark dots" data-waves>
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Início</a> / <a href="premios.html">Gala &amp; Prémios</a> / Indicações</div>
+      <span class="kicker">Prémios Líderes Angola <span class="yr"></span></span>
+      <h1>Indique um líder</h1>
+      <p>Conhece uma personalidade, empresa ou instituição que faz Angola avançar, no país ou na diáspora? Indique-a para os Prémios Líderes Angola <span class="yr"></span>. Cada indicação é analisada pela Comissão Organizadora e pelo Comité de Jurados.</p>
+      <div class="actions" style="margin-top:28px"><a class="btn btn--gold" href="#indicar">Fazer indicação</a><a class="btn btn--ghost" href="premios.html">Ver os distinguidos de <span class="yr0"></span></a></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head rv"><span class="kicker">3 edições · 3 países</span><h2>Para que Gala é a indicação?</h2></div>
+      <div id="eds"></div>
+    </div>
+  </section>
+
+  <section class="sec sec--paper" id="indicar">
+    <div class="wrap split split--top">
+      <div class="rv">
+        <div class="head head--l"><span class="kicker">Indicação</span><h2>Quem merece ser distinguido?</h2></div>
+        <p class="lead">Diga-nos quem é, em que área se destaca e porquê. Recebe um código de indicação. Os seus dados não são divulgados ao indicado.</p>
+        <ul class="checks" style="margin-top:20px">
+          <li>Pode indicar pessoas, empresas e instituições</li>
+          <li>Pode indicar-se a si próprio ou à sua organização</li>
+          <li>Pode fazer várias indicações</li>
+        </ul>
+      </div>
+      <form class="form rv" id="fInd" data-form="Prémios Líderes Angola 2027 — Indicação" novalidate>
+        <label class="field">Edição *<select name="edicao" id="eSel" required data-qs="edicao"></select></label>
+        <div class="form__row">
+          <label class="field">Nome do indicado / instituição *<input name="indicado" required maxlength="140"></label>
+          <label class="field">Cargo e organização<input name="cargo_indicado" maxlength="160"></label>
+        </div>
+        <div class="form__row">
+          <label class="field">Categoria *<select name="categoria" id="cSel" required></select></label>
+          <label class="field">Contacto do indicado<input name="contacto_indicado" maxlength="120" placeholder="Telefone, e-mail ou rede social"></label>
+        </div>
+        <label class="field">Porque merece ser distinguido? *<textarea name="motivo" rows="4" required maxlength="2000" placeholder="Percurso, resultados, impacto no país ou na comunidade…"></textarea></label>
+        <div class="form__row">
+          <label class="field">O seu nome *<input name="nome" required autocomplete="name"></label>
+          <label class="field">O seu telefone / WhatsApp *<input name="telefone" type="tel" required autocomplete="tel"></label>
+        </div>
+        <label class="field">O seu e-mail<input name="email" type="email" autocomplete="email"></label>
+        <div class="form__btns">
+          <button class="btn btn--wa" type="submit" data-via="wa">Enviar por WhatsApp</button>
+          <button class="btn btn--dark" type="submit" data-via="email">Enviar por e-mail</button>
+        </div>
+        <p class="form__status" role="status"></p>
+        <p class="form__legal">A indicação não garante a distinção. A decisão é da Comissão Organizadora e do Comité de Jurados.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/api/dados"></script>
+<script>window.GILF || document.write('<script src="assets/dados.js"><\/script>');</script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var G = GILF_UI, D = G.data, esc = G.esc, $ = function (i) { return document.getElementById(i); };
+  document.querySelectorAll(".yr").forEach(function (e) { e.textContent = G.proximoAno; });
+  document.querySelectorAll(".yr0").forEach(function (e) { e.textContent = G.ano; });
+  $("eds").innerHTML = G.edicoesHTML(false);
+  $("eSel").innerHTML = G.EDICOES.map(function (x) { var v = x.nome + " — " + x.cidade; return '<option value="' + esc(v) + '">' + esc(x.cidade + " · " + x.data) + "</option>"; }).join("") + '<option value="Qualquer edição">Qualquer edição</option>';
+  $("eSel").value = G.EDICOES[G.EDICOES.length - 1].nome + " — " + G.EDICOES[G.EDICOES.length - 1].cidade;
+  var vistos = {}, cats = [];
+  ((D.premios || {}).categorias || []).forEach(function (c) { if (c.tipo !== "especial" && c.acto !== "postumas" && c.titulo && !vistos[c.titulo]) { vistos[c.titulo] = 1; cats.push(c.titulo); } });
+  $("cSel").innerHTML = '<option value="">Escolha a categoria</option>' + cats.map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "<option>Outra / não sei</option>";
+  $("fInd").setAttribute("data-form", "Prémios Líderes Angola " + G.proximoAno + " — Indicação");
+  G.ready();
+})();
+</script>
+</body>
+</html>

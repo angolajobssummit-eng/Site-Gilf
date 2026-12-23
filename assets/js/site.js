@@ -67,19 +67,32 @@
   G.ano = ANO; G.proximoAno = String(+ANO + 1);
   var CTA = DEPOIS ? ["pre-reserva.html", "Pré-reserva " + G.proximoAno] : ["bilhetes.html", "Comprar bilhete"];
   G.cta = CTA;
+  G.edicoesHTML = function (link) {
+    return '<div class="eds">' + G.EDICOES.map(function (x) {
+      return '<article class="ed rv"><div class="ed__img" style="background-image:url(' + x.img + ')"></div><div class="ed__b"><span class="ed__n">Edição ' + x.n + " · " + esc(x.nome) + "</span><h3>" + esc(x.cidade) + '</h3><p class="ed__d">' + esc(x.data) + '</p><p class="ed__t">' + esc(x.tema) + "</p>" +
+        (link ? '<a class="btn btn--gold btn--sm" href="pre-reserva.html?edicao=' + encodeURIComponent(x.nome + " — " + x.cidade) + '#reserva">Pré-reservar</a>' : "") + "</div></article>";
+    }).join("") + "</div>";
+  };
   G.LINKS = { clube: "https://clubgloballideres.org", eventos: "https://gilf-evento.com" };
+  /* Próximas edições (cartaz oficial GiLF 2027: 3 edições, 3 países). Pode ser substituído por D.proximasEdicoes. */
+  G.EDICOES = (D.proximasEdicoes && D.proximasEdicoes.length) ? D.proximasEdicoes : [
+    { n: 1, nome: "GiLF Dubai", cidade: "Dubai", pais: "Emirados Árabes Unidos", data: "19 de Março de 2027", iso: "2027-03-19", tema: "Capital e investimento", img: "assets/img/edicoes/dubai.jpg" },
+    { n: 2, nome: "GiLF Portugal", cidade: "Lisboa", pais: "Portugal", data: "28 de Maio de 2027", iso: "2027-05-28", tema: "Diáspora e cooperação", img: "assets/img/edicoes/lisboa.jpg" },
+    { n: 3, nome: "GiLF Angola", cidade: "Luanda", pais: "Angola", data: "9 de Dezembro de 2027", iso: "2027-12-09", tema: "Desenvolvimento nacional", img: "assets/img/edicoes/luanda.jpg" }
+  ];
+  G.HORARIO_PROX = "Fórum 10h00 · Gala 19h00";
 
   /* ---------- layout ---------- */
   var page = document.body.getAttribute("data-page") || "";
   var NAV = [["index.html", "Início", "inicio"], ["programa.html", "Programa", "programa"], ["oradores.html", "Oradores", "oradores"],
     ["premios.html", "Gala & Prémios", "premios"], ["lideres.html", "Líderes", "lideres"], ["https://clubgloballideres.org", "Clube", "clube"],
     ["noticias.html", "Notícias", "noticias"], ["parceiros.html", "Parceiros", "parceiros"], ["contacto.html", "Contacto", "contacto"]];
-  var NAV_FOOT = NAV.concat([["sobre.html", "Sobre", "sobre"], DEPOIS ? ["pre-reserva.html", "Pré-reserva " + G.proximoAno, "pre"] : ["bilhetes.html", "Bilhetes", "bilhetes"], ["galeria.html", "Galeria da Gala", "galeria"], ["distinguidos.html", "Serviços para distinguidos", "distinguidos"]]);
+  var NAV_FOOT = NAV.concat([["sobre.html", "Sobre", "sobre"], DEPOIS ? ["pre-reserva.html", "Pré-reserva " + G.proximoAno, "pre"] : ["bilhetes.html", "Bilhetes", "bilhetes"], ["galeria.html", "Galeria da Gala", "galeria"], ["indicacoes.html", "Indicações " + G.proximoAno, "indicacoes"], ["distinguidos.html", "Serviços para distinguidos", "distinguidos"]]);
   var tel = (E.telefone || "").replace(/\s/g, "");
   var waLink = G.wa = "https://wa.me/" + (E.whatsapp || "");
   var head = (PREVIEW ? '<div class="preview-bar">Pré-visualização de alterações ainda não publicadas · <a href="?preview=0">Sair</a></div>' : "") +
     '<a class="skip" href="#main">Saltar para o conteúdo</a>' +
-    (E.aviso ? '<div class="notice">' + esc(E.aviso) + "</div>" : DEPOIS && page !== "pre" ? '<div class="notice notice--gold">Obrigado a todos os que fizeram o GiLF Angola ' + esc(ANO) + '. <a href="pre-reserva.html">Pré-reserva para ' + esc(G.proximoAno) + " aberta →</a></div>" : "") +
+    (E.aviso ? '<div class="notice">' + esc(E.aviso) + "</div>" : DEPOIS && page !== "pre" ? '<div class="notice notice--gold">GiLF ' + esc(G.proximoAno) + ": " + G.EDICOES.map(function (x) { return esc(x.cidade); }).join(" · ") + " — 3 edições, 3 países. <a href=\"pre-reserva.html\">Pré-reserva aberta →</a></div>" : "") +
     '<div class="topbar"><div class="wrap"><div class="topbar__g"><span>' + esc(E.dataTexto) + " · " + esc(E.local) + ", Luanda</span>" +
     '<span class="topbar__x">' + esc(E.tema) + '</span></div><div class="topbar__g"><a href="tel:' + esc(tel) + '">' + esc(E.telefone) + "</a>" +
     '<a class="topbar__x" href="mailto:' + esc(E.email) + '">' + esc(E.email) + "</a></div></div></div>" +
