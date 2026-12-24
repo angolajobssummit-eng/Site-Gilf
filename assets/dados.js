@@ -1858,15 +1858,254 @@ window.GILF = {
   },
   "edicoes": [
     {
+      "id": "ed-dubai-2026",
+      "ano": "2026",
+      "iso": "2026-06-19",
+      "serie": "diaspora",
+      "nome": "Prémios Líderes Angola na Diáspora · Dubai 2026",
+      "titulo": "Edição Diáspora · Dubai",
+      "cidade": "Dubai",
+      "data": "19 de Junho de 2026 · 18h00–21h00",
+      "local": "Grand Cosmopolitan Hotel, Dubai (Emirados Árabes Unidos)",
+      "tema": "Angola além-fronteiras",
+      "resumo": "A primeira gala internacional dos Prémios Líderes Angola reuniu, no Dubai, personalidades residentes em Angola, da comunidade angolana nos Emirados e figuras internacionais. Contou com o apoio institucional do Consulado-Geral de Angola no Dubai.",
+      "numeros": [
+        {
+          "valor": "48",
+          "rotulo": "Personalidades distinguidas"
+        },
+        {
+          "valor": "20",
+          "rotulo": "De Angola"
+        },
+        {
+          "valor": "15",
+          "rotulo": "Comunidade angolana no Dubai"
+        },
+        {
+          "valor": "13",
+          "rotulo": "Figuras internacionais"
+        }
+      ],
+      "imagem": "assets/img/edicoes/dubai.jpg",
+      "capa": {
+        "chamada": "Angola brilha no Dubai",
+        "linhas": [
+          "48 líderes distinguidos",
+          "Diplomacia económica e diáspora",
+          "Liderança feminina além-fronteiras"
+        ]
+      },
+      "categorias": [
+        {
+          "titulo": "Excelência em Diplomacia Económica, Liderança Empresarial e Impacto Internacional",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Elias Chimuco"
+          ]
+        },
+        {
+          "titulo": "Liderança Feminina",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Laurinda Macedo"
+          ]
+        },
+        {
+          "titulo": "Personalidades anunciadas pela organização",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Beatriz Alexandra Neto Silva",
+            "Victorina Cuanga",
+            "Adilson Paulo",
+            "Lucas Cassanguidi",
+            "Geraldo Dala",
+            "Aliondy Garcia",
+            "José Macedo",
+            "Sarchel Nécesio",
+            "Rose Gomes",
+            "José Gama",
+            "Venâncio Vicente",
+            "Catarina Pereira"
+          ]
+        }
+      ],
+      "nota": "Lista parcial, com os nomes publicados pela imprensa. A lista oficial completa dos 48 distinguidos será publicada pela organização."
+    },
+    {
       "id": "ed-2025",
       "ano": "2025",
+      "iso": "2025-12-18",
+      "nome": "Prémios Líderes Angola 2025",
       "titulo": "2.ª edição",
-      "tema": "Angola que Inspira: Liderar é Fazer História",
+      "cidade": "Luanda",
       "data": "18 de Dezembro de 2025",
       "local": "Hotel EPIC SANA, Luanda",
-      "resumo": "Gala de reconhecimento das figuras e empresas que impulsionam o desenvolvimento económico, social, cultural e humano de Angola.",
+      "tema": "Angola que Inspira: Liderar é Fazer História",
+      "resumo": "Na celebração de um ano, a Gala distinguiu mais de 70 figuras e mais de 20 instituições que impulsionam o desenvolvimento económico, social, cultural e humano de Angola. Foi também lançada a revista física Líderes Angola e anunciado o programa de bolsas para 2026.",
+      "numeros": [
+        {
+          "valor": "70+",
+          "rotulo": "Figuras distinguidas"
+        },
+        {
+          "valor": "20+",
+          "rotulo": "Instituições"
+        },
+        {
+          "valor": "1.ª",
+          "rotulo": "Revista física Líderes Angola"
+        },
+        {
+          "valor": "2026",
+          "rotulo": "Programa de bolsas"
+        }
+      ],
       "imagem": "",
-      "categorias": []
+      "capa": {
+        "chamada": "Liderar é fazer história",
+        "linhas": [
+          "Mais de 70 figuras distinguidas",
+          "Nasce a revista Líderes Angola",
+          "Bolsas de formação para 2026"
+        ]
+      },
+      "categorias": [
+        {
+          "titulo": "Liderança Feminina",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Beatriz Alexandra Neto Silva"
+          ]
+        },
+        {
+          "titulo": "Indicados · Líder em Comunicação, Média e Marketing",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Geovany Comandala"
+          ]
+        },
+        {
+          "titulo": "Indicados · Líder Empresarial no Sector Privado",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Lucas Cassanguidi"
+          ]
+        }
+      ],
+      "nota": "Lista parcial, com base na imprensa. A lista oficial completa dos distinguidos de 2025 está a ser actualizada."
+    },
+    {
+      "id": "ed-2024",
+      "ano": "2024",
+      "iso": "2024-12-12",
+      "nome": "Prémios Líderes Angola 2024",
+      "titulo": "1.ª edição",
+      "cidade": "Luanda",
+      "data": "12 de Dezembro de 2024 · 19h00",
+      "local": "Hotel EPIC SANA, Luanda",
+      "tema": "A primeira Gala Líderes Angola",
+      "resumo": "A edição de estreia reconheceu figuras e instituições de destaque na política, economia, ciência, educação, inovação, artes, comunicação e responsabilidade social, com um foco especial no impacto feminino. O Presidente da República foi distinguido pelas reformas estruturais do mandato 2017–2024. Contou com o apoio institucional do INAPEM.",
+      "numeros": [
+        {
+          "valor": "76",
+          "rotulo": "Figuras distinguidas"
+        },
+        {
+          "valor": "36",
+          "rotulo": "Instituições"
+        },
+        {
+          "valor": "1",
+          "rotulo": "Distinção presidencial"
+        },
+        {
+          "valor": "1.ª",
+          "rotulo": "Edição"
+        }
+      ],
+      "imagem": "",
+      "capa": {
+        "chamada": "Nasce a Gala dos Líderes",
+        "linhas": [
+          "Presidente distinguido pelas reformas",
+          "Mulheres que preparam o futuro",
+          "76 figuras e 36 instituições"
+        ]
+      },
+      "categorias": [
+        {
+          "titulo": "Distinção de Honra · Reformas estruturais (2017–2024)",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "João Lourenço"
+          ]
+        },
+        {
+          "titulo": "Mulheres Líderes",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Luísa Damião",
+            "Sílvia Lutucuta",
+            "Ludmila Dange",
+            "Norberta Garcia",
+            "Neusa Inglês",
+            "Laurinda Macedo",
+            "Heldemara Almeida"
+          ]
+        },
+        {
+          "titulo": "CEOs e Líderes Empresariais",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Anselmo Mateus",
+            "Azenaida Chimuco",
+            "Pinto Matamba",
+            "Sarchel Necésio",
+            "António Pacavira"
+          ]
+        },
+        {
+          "titulo": "Empreendedor Líder",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Muanza Manuel Emanuel"
+          ]
+        },
+        {
+          "titulo": "Líderes Regionais",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Adilson Camacho",
+            "Jucélia Gabriel"
+          ]
+        },
+        {
+          "titulo": "Impacto Social",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Carla Turrão",
+            "Asafe Valela"
+          ]
+        },
+        {
+          "titulo": "Artes, Cultura e Comunicação",
+          "tipo": "personalidade",
+          "distinguidos": [
+            "Sílvio Nascimento",
+            "Fly Skuad",
+            "Costa Viola"
+          ]
+        },
+        {
+          "titulo": "Instituições",
+          "tipo": "instituicao",
+          "distinguidos": [
+            "Universidade Mandume ya Ndemufayo"
+          ]
+        }
+      ],
+      "nota": "Lista parcial, com os nomes publicados pela imprensa. A organização completa o arquivo com a lista oficial."
     }
   ],
   "clube": {
@@ -2284,5 +2523,9 @@ window.GILF = {
         }
       ]
     }
-  ]
+  ],
+  "revista": {
+    "nome": "Revista Líderes Angola",
+    "resumo": "A publicação institucional dos Prémios Líderes Angola: perfis, entrevistas e projectos de quem faz Angola avançar. Lançada em formato físico na Gala de 2025."
+  }
 };

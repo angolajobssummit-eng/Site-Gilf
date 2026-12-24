@@ -680,22 +680,31 @@
       if (confirm("Limpar os nomes dos distinguidos (mantendo actos e categorias) para a nova edição?")) ((d.premios || {}).categorias || []).forEach(function (c) { c.distinguidos = []; });
       changed(); toast("Nova edição " + ano + " preparada. Actualize datas em Evento, o Programa e os Números antes de publicar.");
     });
-    var c = card(v, "Arquivo de edições anteriores", "Aparecem na página “Líderes de todas as edições”. Pode acrescentar edições antigas manualmente.", [["Adicionar edição", function () { ed.add(); }]]);
+    var c = card(v, "Arquivo de edições anteriores", "Aparecem nas páginas “Edições” (com a capa da revista) e “Líderes”. Pode acrescentar edições antigas ou internacionais (ex.: Dubai).", [["Adicionar edição", function () { ed.add(); }]]);
     var ed = listEditor(c, {
-      arr: function () { return d.edicoes || (d.edicoes = []); }, title: function (e) { return "Edição " + e.ano; },
+      arr: function () { return d.edicoes || (d.edicoes = []); }, title: function (e) { return e.nome || "Edição " + e.ano; },
       row: function (e) { var n = 0; (e.categorias || []).forEach(function (x) { n += (x.distinguidos || []).length; }); return { thumb: '<span class="thumb" style="font-size:.78rem;font-weight:700">' + esc(e.ano) + "</span>", title: (e.titulo ? e.titulo + " · " : "") + (e.tema || ""), pills: '<span class="pill">' + n + ' distinguidos</span><span class="pill">' + (e.oradores || []).length + " oradores</span>" + (!n ? '<span class="pill pill--warn">sem lista</span>' : ""), sub: [e.data, e.local].filter(Boolean).join(" · ") }; },
       fields: [{ row: [{ k: "ano", l: "Ano", req: true }, { k: "titulo", l: "Edição", ph: "2.ª edição" }, { k: "data", l: "Data", ph: "18 de Dezembro de 2025" }] },
-        { row: [{ k: "tema", l: "Tema" }, { k: "local", l: "Local" }] },
+        { row: [{ k: "nome", l: "Nome público", ph: "Prémios Líderes Angola na Diáspora · Dubai 2026" }, { k: "cidade", l: "Cidade", ph: "Luanda" }, { k: "iso", l: "Data (AAAA-MM-DD, para ordenar)", ph: "2025-12-18" }] },
+        { row: [{ k: "tema", l: "Tema" }, { k: "local", l: "Local" }, { k: "serie", l: "Série (vazio = nacional)", ph: "diaspora" }] },
+        { row: [{ k: "_chamada", l: "Capa da revista · título", ph: "Liderar é fazer história" }, { k: "_linhas", l: "Capa · 3 chamadas (separadas por ;)", ph: "70 figuras; Nasce a revista; Bolsas 2026" }] },
+        { k: "nota", l: "Nota (ex.: lista parcial)", ph: "Lista parcial, com base na imprensa." },
         { k: "resumo", l: "Resumo", t: "textarea", rows: 2 },
         { k: "imagem", l: "Imagem (cartaz ou fotografia)", t: "image", mode: "wide", dir: "assets/img/edicoes/", name: function () { return "edicao"; } },
         { k: "_cats", l: "Distinguidos por categoria", t: "textarea", rows: 12, hint: "Formato: uma linha “## Nome da categoria” e, por baixo, um nome por linha. Para instituições escreva “## Nome | instituicao”.", ph: "## Líderes Empresários\nNome 1\nNome 2\n\n## Empresa do Ano | instituicao\nEmpresa X" },
         { k: "oradores", l: "Oradores do GiLF nesta edição (um por linha)", t: "lines", rows: 4 }],
-      before: function (r) { r.categorias = textToCats(r._cats); delete r._cats; if (!r.id) r.id = "ed-" + slug(r.ano); return r; },
+      before: function (r) { r.categorias = textToCats(r._cats); delete r._cats;
+        if (r._chamada !== undefined || r._linhas !== undefined) { r.capa = { chamada: (r._chamada || "").trim(), linhas: String(r._linhas || "").split(";").map(function (x) { return x.trim(); }).filter(Boolean) }; }
+        delete r._chamada; delete r._linhas; if (!r.id) r.id = "ed-" + slug(r.ano); return r; },
       make: function () { return { id: "", ano: "", titulo: "", tema: "", data: "", local: "Hotel EPIC SANA, Luanda", resumo: "", imagem: "", categorias: [], oradores: [], _cats: "" }; },
       add: "Adicionar edição", empty: "Ainda não há edições arquivadas."
     });
     /* expose categories as text in the edit dialog */
-    (d.edicoes || []).forEach(function (e) { Object.defineProperty(e, "_cats", { get: function () { return catsToText(e.categorias); }, enumerable: false, configurable: true }); });
+    (d.edicoes || []).forEach(function (e) {
+      Object.defineProperty(e, "_cats", { get: function () { return catsToText(e.categorias); }, enumerable: false, configurable: true });
+      Object.defineProperty(e, "_chamada", { get: function () { return (e.capa || {}).chamada || ""; }, enumerable: false, configurable: true });
+      Object.defineProperty(e, "_linhas", { get: function () { return ((e.capa || {}).linhas || []).join("; "); }, enumerable: false, configurable: true });
+    });
   };
 
   R.noticias = function (v) {

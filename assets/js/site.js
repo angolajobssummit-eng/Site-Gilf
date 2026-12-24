@@ -85,7 +85,7 @@
   /* ---------- layout ---------- */
   var page = document.body.getAttribute("data-page") || "";
   var NAV = [["index.html", "Início", "inicio"], ["programa.html", "Programa", "programa"], ["oradores.html", "Oradores", "oradores"],
-    ["premios.html", "Gala & Prémios", "premios"], ["lideres.html", "Líderes", "lideres"], ["https://clubgloballideres.org", "Clube", "clube"],
+    ["premios.html", "Gala & Prémios", "premios"], ["edicoes.html", "Edições", "edicoes"], ["lideres.html", "Líderes", "lideres"], ["https://clubgloballideres.org", "Clube", "clube"],
     ["noticias.html", "Notícias", "noticias"], ["parceiros.html", "Parceiros", "parceiros"], ["contacto.html", "Contacto", "contacto"]];
   var NAV_FOOT = NAV.concat([["sobre.html", "Sobre", "sobre"], DEPOIS ? ["pre-reserva.html", "Pré-reserva " + G.proximoAno, "pre"] : ["bilhetes.html", "Bilhetes", "bilhetes"], ["galeria.html", "Galeria da Gala", "galeria"], ["indicacoes.html", "Indicações " + G.proximoAno, "indicacoes"], ["distinguidos.html", "Serviços para distinguidos", "distinguidos"]]);
   var tel = (E.telefone || "").replace(/\s/g, "");
@@ -278,11 +278,31 @@
   G.currentEdition = function () {
     var cur = D.edicaoActual || {};
     return { id: "actual", ano: cur.ano || "", titulo: cur.titulo || "", tema: cur.tema || E.tema, data: E.dataTexto, local: E.local + ", " + (E.cidade || "").split(",")[0],
-      resumo: (D.premios && D.premios.nota) || "", actual: true,
+      resumo: (D.premios && D.premios.nota) || "", actual: true, iso: E.dataISO ? String(E.dataISO).slice(0, 10) : (cur.ano || "") + "-12-17", cidade: "Luanda",
+      nome: "Prémios Líderes Angola " + (cur.ano || "") + " · GiLF Angola", imagem: "assets/img/gala-2026/passadeira-2.jpg", galeria: "galeria.html",
+      capa: cur.capa || { chamada: "Conectando Angola ao Mundo", linhas: ["Fórum GiLF e Gala no EPIC SANA", "Os distinguidos de " + (cur.ano || ""), "Oradores, painéis e homenagens"] },
+      numeros: (D.numeros && D.numeros.premios) || [],
       categorias: CATS.map(function (c) { return { titulo: (c.tipo === "orador" ? "Oradores · " : "") + c.titulo, tipo: c.tipo, distinguidos: c.distinguidos || [], vagas: c.vagas || 0 }; }),
       oradores: G.speakers().map(function (p) { return p.nome; }) };
   };
-  G.editions = function () { var cur = G.currentEdition(); return [cur].concat((D.edicoes || []).filter(function (e) { return String(e.ano) !== String(cur.ano); }).sort(function (a, b) { return String(b.ano).localeCompare(String(a.ano)); })); };
+  G.editions = function () {
+    var cur = G.currentEdition();
+    return [cur].concat((D.edicoes || []).filter(function (e) { return e.serie || String(e.ano) !== String(cur.ano); }))
+      .sort(function (a, b) { return String(b.iso || b.ano).localeCompare(String(a.iso || a.ano)); });
+  };
+  G.edNome = function (e) { return e.nome || "Prémios Líderes Angola " + e.ano; };
+  G.edCount = function (e) { var n = 0; (e.categorias || []).forEach(function (c) { n += (c.distinguidos || []).length; }); return n; };
+  /* Capa digital da Revista Líderes Angola, gerada a partir dos dados da edição */
+  G.capa = function (e, small) {
+    var c = e.capa || {}, rv = D.revista || {}, img = e.imagem || "";
+    if (img && !/^(https?:)?\//.test(img)) img = new URL(img, location.href).href;
+    return '<figure class="mag' + (small ? " mag--s" : "") + (img ? "" : " mag--plain") + '"' + (img ? ' style="--bg:url(\'' + esc(img) + '\')"' : "") + ">" +
+      '<div class="mag__top"><span class="mag__brand">' + esc((rv.nome || "Revista Líderes Angola").replace(/^Revista\s*/, "")) + '</span><span class="mag__ed">' + esc(e.titulo || "") + " · " + esc(e.ano) + "</span></div>" +
+      '<div class="mag__mid"><span class="mag__k">' + esc(e.cidade || "") + "</span><h3>" + esc(c.chamada || G.edNome(e)) + "</h3></div>" +
+      '<ul class="mag__l">' + (c.linhas || []).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" +
+      '<div class="mag__foot"><span>' + esc(e.data || "") + '</span><span class="mag__bc" aria-hidden="true"></span></div>' +
+      "</figure>";
+  };
 
   /* ---------- news ---------- */
   var fmtDate = G.fmtDate = function (d) { var t = new Date(d + "T12:00:00"); return isNaN(t) ? (d || "") : t.toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" }); };

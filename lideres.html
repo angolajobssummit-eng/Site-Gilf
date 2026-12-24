@@ -39,7 +39,7 @@
     <div class="wrap">
       <div class="cta dark rv">
         <div><span class="kicker">Clube de Líderes</span><h2>Os líderes continuam ligados</h2><p>O Clube de Líderes reúne os distinguidos e oradores de todas as edições numa só comunidade.</p></div>
-        <div class="actions"><a class="btn btn--gold" href="clube.html">Conhecer o Clube</a></div>
+        <div class="actions"><a class="btn btn--gold" href="clube.html">Conhecer o Clube</a><a class="btn btn--line" style="color:#fff;border-color:#fff" href="edicoes.html">Ver as edições e revistas</a></div>
       </div>
     </div>
   </section>
@@ -51,10 +51,11 @@
 (function () {
   var G = GILF_UI, D = G.data, esc = G.esc, $ = function (i) { return document.getElementById(i); };
   var eds = G.editions(), cur = 0, q = $("q");
-  var qs = new URLSearchParams(location.search).get("ano");
-  eds.forEach(function (e, i) { if (qs && String(e.ano) === qs) cur = i; });
+  var P = new URLSearchParams(location.search), qs = P.get("ano"), qid = P.get("ed");
+  eds.forEach(function (e, i) { if ((qid && e.id === qid) || (!qid && qs && String(e.ano) === qs && !e.serie)) cur = i; });
+  if (P.get("q")) { q.value = P.get("q"); cur = "all"; }
   function tabs() {
-    $("tabs").innerHTML = '<button class="chip" data-i="all" aria-pressed="' + (cur === "all") + '">Todas</button>' + eds.map(function (e, i) { return '<button class="chip" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + esc(e.ano) + (e.titulo ? " <small>" + esc(e.titulo) + "</small>" : "") + "</button>"; }).join("");
+    $("tabs").innerHTML = '<button class="chip" data-i="all" aria-pressed="' + (cur === "all") + '">Todas</button>' + eds.map(function (e, i) { return '<button class="chip" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' + esc(e.ano) + (e.serie ? " Dubai" : "") + (e.titulo ? " <small>" + esc(e.titulo) + "</small>" : "") + "</button>"; }).join("");
   }
   function count(e, tipo) { var n = 0; (e.categorias || []).forEach(function (c) { if (!tipo || c.tipo === tipo || (tipo === "personalidade" && !c.tipo)) n += (c.distinguidos || []).length; }); return n; }
   function render() {
@@ -67,7 +68,7 @@
       }).join("");
       var spk = (e.oradores || []).filter(function (n) { return !nt || G.norm(n).indexOf(nt) > -1; });
       if (nt && !cats && !spk.length) return "";
-      var head = '<div class="ed-head dark rv"><div><span class="kicker">' + esc(e.titulo || "Edição") + (e.actual ? " · edição actual" : "") + '</span><h2 style="color:#fff">Prémios Líderes Angola ' + esc(e.ano) + "</h2>" +
+      var head = '<div class="ed-head dark rv"><div><span class="kicker">' + esc(e.titulo || "Edição") + (e.actual ? " · edição actual" : "") + '</span><h2 style="color:#fff">' + esc(G.edNome(e)) + "</h2>" +
         (e.tema ? '<p class="hero__theme" style="margin:0 0 10px">' + esc(e.tema) + "</p>" : "") + '<div class="meta"><span>' + esc(e.data || "") + "</span><span>" + esc(e.local || "") + "</span></div>" + (e.resumo ? '<p style="margin:12px 0 0;color:rgba(255,255,255,.65)">' + esc(e.resumo) + "</p>" : "") + "</div>" +
         '<div class="ed-count">' + (count(e, "personalidade") ? "<div><b>" + count(e, "personalidade") + "</b><span>Personalidades</span></div>" : "") + (count(e, "instituicao") ? "<div><b>" + count(e, "instituicao") + "</b><span>Instituições</span></div>" : "") + ((e.oradores || []).length ? "<div><b>" + e.oradores.length + "</b><span>Oradores GiLF</span></div>" : "") + "</div></div>";
       var body = cats ? '<div class="acats" style="margin-bottom:22px">' + cats + "</div>" : (nt ? "" : '<div class="empty" style="margin-bottom:22px">A lista de distinguidos desta edição está a ser actualizada.</div>');

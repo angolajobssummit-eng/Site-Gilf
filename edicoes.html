@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edições · Prémios Líderes Angola 2024, 2025, Dubai 2026 e 2026</title>
+  <meta name="description" content="Todas as edições dos Prémios Líderes Angola: Luanda 2024, Luanda 2025, Diáspora Dubai 2026 e GiLF Angola 2026. Distinguidos, galerias e capas da Revista Líderes Angola.">
+  <meta property="og:title" content="Edições dos Prémios Líderes Angola">
+  <meta property="og:description" content="Todas as edições dos Prémios Líderes Angola: Luanda 2024, Luanda 2025, Diáspora Dubai 2026 e GiLF Angola 2026. Distinguidos, galerias e capas da Revista Líderes Angola.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#15100a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="edicoes">
+<main id="main">
+<main id="main">
+  <section class="phero dark dots" data-waves>
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Início</a> / Edições</div>
+      <h1>As edições dos Prémios Líderes Angola</h1>
+      <p>De Luanda ao Dubai: quatro galas, dois países e centenas de líderes e instituições distinguidos. Veja quem fez história em cada edição.</p>
+      <div class="edx-nav" id="edNav"></div>
+    </div>
+  </section>
+
+  <section class="sec light">
+    <div class="wrap">
+      <div class="edx-tl" id="tl"></div>
+    </div>
+  </section>
+
+  <div id="eds"></div>
+
+  <section class="sec dark" id="revista" style="background:#120d07">
+    <div class="wrap">
+      <div class="head rv"><span class="kicker">Revista Líderes Angola</span><h2 style="color:#fff">As capas de cada edição</h2><p style="color:#cbbd9f" id="rvTxt"></p></div>
+      <div class="mags rv" id="mags"></div>
+      <p class="small" style="color:#8f826a;margin-top:14px">Capas digitais do arquivo, geradas a partir de cada edição.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="anunciar">
+    <div class="wrap">
+      <div class="head rv"><span class="kicker">Estar no arquivo dos líderes</span><h2>A sua marca ao lado de quem faz Angola avançar</h2><p>A revista, o arquivo e as galas são vistos por decisores, empresários, instituições e pela diáspora. Escolha como quer estar presente na próxima edição.</p></div>
+      <div class="offers rv" id="offers"></div>
+      <div class="split split--top" style="margin-top:36px">
+        <form class="form rv" data-form="Revista Líderes Angola — Reserva de espaço" novalidate>
+          <h3 style="margin-top:0">Reservar espaço na revista ou no arquivo</h3>
+          <div class="form__row">
+            <label class="field">Nome *<input name="nome" required autocomplete="name"></label>
+            <label class="field">Empresa / instituição<input name="empresa" maxlength="140"></label>
+          </div>
+          <div class="form__row">
+            <label class="field">Telefone / WhatsApp *<input name="telefone" type="tel" required autocomplete="tel"></label>
+            <label class="field">E-mail<input name="email" type="email" autocomplete="email"></label>
+          </div>
+          <label class="field">O que pretende *<select name="pacote" id="pSel" required data-qs="pacote"></select></label>
+          <label class="field">Mensagem<textarea name="mensagem" rows="3" maxlength="1500" placeholder="Edição, ideia de entrevista, formato do anúncio…"></textarea></label>
+          <div class="form__btns">
+            <button class="btn btn--wa" type="submit" data-via="wa">Enviar por WhatsApp</button>
+            <button class="btn btn--dark" type="submit" data-via="email">Enviar por e-mail</button>
+          </div>
+          <p class="form__status" role="status"></p>
+          <p class="form__legal">Valores sob consulta. A equipa da Luadeira Digital Angola responde com a proposta e as datas de fecho da edição.</p>
+        </form>
+        <form class="form rv" data-form="Arquivo de Líderes — Actualizar perfil de distinguido" novalidate>
+          <h3 style="margin-top:0">Foi distinguido? Complete o seu perfil</h3>
+          <p class="small" style="margin-top:-6px">Corrija o nome, acrescente o cargo e a fotografia, ou indique um distinguido que falta na lista da sua edição.</p>
+          <div class="form__row">
+            <label class="field">Nome do distinguido *<input name="distinguido" required maxlength="140" data-qs="nome"></label>
+            <label class="field">Edição *<select name="edicao" id="eSel2" required data-qs="edicao"></select></label>
+          </div>
+          <div class="form__row">
+            <label class="field">Cargo e organização<input name="cargo" maxlength="160"></label>
+            <label class="field">Categoria do prémio<input name="categoria" maxlength="160"></label>
+          </div>
+          <label class="field">Ligação para fotografia ou fonte<input name="ligacao" maxlength="300" placeholder="Instagram, LinkedIn, notícia…"></label>
+          <div class="form__row">
+            <label class="field">O seu nome *<input name="nome" required autocomplete="name"></label>
+            <label class="field">Telefone / WhatsApp *<input name="telefone" type="tel" required autocomplete="tel"></label>
+          </div>
+          <div class="form__btns">
+            <button class="btn btn--wa" type="submit" data-via="wa">Enviar por WhatsApp</button>
+            <button class="btn btn--dark" type="submit" data-via="email">Enviar por e-mail</button>
+          </div>
+          <p class="form__status" role="status"></p>
+          <p class="form__legal">A organização confirma cada alteração antes de a publicar.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta dark rv">
+        <div><span class="kicker">Próximas edições</span><h2>2027: Dubai · Lisboa · Luanda</h2><p>Indique quem merece ser distinguido ou garanta já o seu lugar com o desconto do 1.º lote.</p></div>
+        <div class="actions"><a class="btn btn--gold" href="indicacoes.html">Indicar um líder</a><a class="btn btn--line" style="color:#fff;border-color:#fff" href="pre-reserva.html">Pré-reserva 2027</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/api/dados"></script>
+<script>window.GILF || document.write('<script src="assets/dados.js"><\/script>');</script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  var G = GILF_UI, D = G.data, esc = G.esc, $ = function (i) { return document.getElementById(i); };
+  var eds = G.editions(), slug = function (e) { return e.actual ? "ed-" + e.ano : e.id; };
+  var FOTOS = ["passadeira-1", "entrega-premio", "passadeira-3", "momento-musical", "certificados", "passadeira-4", "matias-damasio", "grupo-omatapalo"];
+  $("edNav").innerHTML = eds.map(function (e) { return '<a href="#' + slug(e) + '"><b>' + esc(e.ano) + "</b><span>" + esc(e.serie ? "Dubai" : e.cidade || "Luanda") + "</span></a>"; }).join("");
+  $("tl").innerHTML = eds.slice().reverse().map(function (e, i) {
+    return '<a class="edx-tl__i rv" href="#' + slug(e) + '"><span class="edx-tl__d">' + esc(e.ano) + '</span><span class="edx-tl__n">' + esc(e.titulo || "") + "</span><b>" + esc(G.edNome(e)) + "</b><small>" + esc(e.local || "") + "</small></a>";
+  }).join("");
+  $("eds").innerHTML = eds.map(function (e, i) {
+    var n = G.edCount(e), nums = (e.numeros || []).slice(0, 4);
+    var cats = (e.categorias || []).filter(function (c) { return (c.distinguidos || []).length; }).map(function (c) {
+      return '<div class="edx-cat"><h4>' + esc(c.titulo) + '</h4><div class="edx-names">' + c.distinguidos.map(function (x) { return '<a href="lideres.html?q=' + encodeURIComponent(x) + '">' + esc(x) + "</a>"; }).join("") + "</div></div>";
+    }).join("");
+    var gal = e.actual ? '<div class="edx-gal">' + FOTOS.map(function (f) { return '<a href="galeria.html"><img src="assets/img/gala-2026/' + f + '-p.jpg" alt="Gala Prémios Líderes Angola ' + esc(e.ano) + '" loading="lazy"></a>'; }).join("") + '</div><a class="arrow-link" href="galeria.html">Ver a galeria completa →</a>'
+      : '<div class="empty edx-empty">Galeria desta edição em actualização. Tem fotografias da gala? <a href="' + G.wa + "?text=" + encodeURIComponent("Olá! Tenho fotografias da " + G.edNome(e) + " para o arquivo do site.") + '" target="_blank" rel="noopener">Envie-nos por WhatsApp</a>.</div>';
+    return '<section class="sec ' + (i % 2 ? "light" : "") + ' edx" id="' + slug(e) + '"><div class="wrap"><div class="edx-grid">' +
+      '<div class="edx-cover rv">' + G.capa(e) + "</div>" +
+      '<div class="rv"><span class="kicker">' + esc(e.titulo || "") + (e.actual ? " · edição mais recente" : "") + "</span><h2>" + esc(G.edNome(e)) + "</h2>" +
+      (e.tema ? '<p class="edx-tema">“' + esc(e.tema) + "”</p>" : "") +
+      '<div class="edx-meta"><span>📅 ' + esc(e.data || "") + "</span><span>📍 " + esc(e.local || "") + "</span></div>" +
+      (e.resumo ? "<p>" + esc(e.resumo) + "</p>" : "") +
+      (nums.length ? '<div class="edx-nums">' + nums.map(function (x) { return "<div><b>" + esc(x.valor) + "</b><span>" + esc(x.rotulo) + "</span></div>"; }).join("") + "</div>" : "") +
+      '<div class="edx-btns"><a class="btn btn--dark" href="#' + slug(e) + '-lista">Distinguidos (' + n + ")</a>" + (e.actual ? '<a class="btn btn--line" href="galeria.html">Galeria</a>' : "") + '<a class="btn btn--line" href="#anunciar">Anunciar na revista</a></div></div></div>' +
+      '<div class="edx-list rv" id="' + slug(e) + '-lista"><h3>Distinguidos · ' + esc(G.edNome(e)) + "</h3>" + (cats || '<div class="empty">Lista em actualização.</div>') +
+      (e.nota ? '<p class="small edx-nota">' + esc(e.nota) + " <a href=\"#anunciar\">Falta alguém? Diga-nos.</a></p>" : "") + "</div>" +
+      '<div class="edx-galw rv"><h3>Galeria</h3>' + gal + "</div></div></section>";
+  }).join("");
+  $("mags").innerHTML = eds.map(function (e) { return '<a href="#' + slug(e) + '">' + G.capa(e, true) + "</a>"; }).join("");
+  $("rvTxt").textContent = (D.revista && D.revista.resumo) || "";
+  var OF = [
+    ["Capa de edição", "A sua personalidade ou marca na capa da Revista Líderes Angola, com entrevista principal e sessão fotográfica.", "Exclusivo · 1 por edição"],
+    ["Entrevista de destaque", "Duas páginas com perfil, percurso e visão, partilhadas no site e nas redes dos Prémios.", "Revista + digital"],
+    ["Anúncio institucional", "Página inteira ou meia página na revista distribuída na Gala, a convidados, distinguidos e parceiros.", "Página / meia página"],
+    ["Perfil de líder verificado", "Fotografia, cargo, biografia e ligações no Arquivo de Líderes, com selo da edição em que foi distinguido.", "Para distinguidos"],
+    ["Patrocínio de edição", "Marca associada a uma edição (Luanda, Dubai ou Lisboa): palco, revista, galeria e comunicação.", "Por edição ou anual"]
+  ];
+  $("offers").innerHTML = OF.map(function (o, i) { return '<div class="offer' + (i === 0 ? " offer--hot" : "") + '"><span class="offer__k">' + esc(o[2]) + "</span><h3>" + esc(o[0]) + "</h3><p>" + esc(o[1]) + '</p><a class="btn ' + (i === 0 ? "btn--gold" : "btn--line") + ' btn--sm" href="?pacote=' + encodeURIComponent(o[0]) + '#anunciar" data-p="' + esc(o[0]) + '">Pedir proposta</a></div>'; }).join("");
+  $("pSel").innerHTML = '<option value="">Escolha…</option>' + OF.map(function (o) { return "<option>" + esc(o[0]) + "</option>"; }).join("") + "<option>Outro</option>";
+  $("eSel2").innerHTML = '<option value="">Escolha…</option>' + eds.map(function (e) { return "<option>" + esc(G.edNome(e)) + "</option>"; }).join("");
+  $("offers").addEventListener("click", function (ev) { var a = ev.target.closest("[data-p]"); if (!a) return; ev.preventDefault(); $("pSel").value = a.getAttribute("data-p"); $("pSel").closest("form").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  G.ready();
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }
+})();
+</script>
+</body>
+</html>
