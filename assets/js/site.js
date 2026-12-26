@@ -76,10 +76,12 @@
   G.LINKS = { clube: "https://clubgloballideres.org", eventos: "https://gilf-evento.com" };
   /* Próximas edições (cartaz oficial GiLF 2027: 3 edições, 3 países). Pode ser substituído por D.proximasEdicoes. */
   G.EDICOES = (D.proximasEdicoes && D.proximasEdicoes.length) ? D.proximasEdicoes : [
-    { n: 1, nome: "GiLF Dubai", cidade: "Dubai", pais: "Emirados Árabes Unidos", data: "19 de Março de 2027", iso: "2027-03-19", tema: "Capital e investimento", img: "assets/img/edicoes/dubai.jpg" },
-    { n: 2, nome: "GiLF Portugal", cidade: "Lisboa", pais: "Portugal", data: "28 de Maio de 2027", iso: "2027-05-28", tema: "Diáspora e cooperação", img: "assets/img/edicoes/lisboa.jpg" },
+    { n: 1, nome: "GiLF Portugal", cidade: "Lisboa", pais: "Portugal", data: "28 de Maio de 2027", iso: "2027-05-28", tema: "Diáspora e cooperação", img: "assets/img/edicoes/lisboa.jpg" },
+    { n: 2, nome: "GiLF Dubai", cidade: "Dubai", pais: "Emirados Árabes Unidos", data: "16 de Setembro de 2027", iso: "2027-09-16", tema: "Capital e investimento", img: "assets/img/edicoes/dubai.jpg" },
     { n: 3, nome: "GiLF Angola", cidade: "Luanda", pais: "Angola", data: "9 de Dezembro de 2027", iso: "2027-12-09", tema: "Desenvolvimento nacional", img: "assets/img/edicoes/luanda.jpg" }
   ];
+  G.EDICOES = G.EDICOES.slice().sort(function (a, b) { return a.iso < b.iso ? -1 : 1; });
+  G.proxEdicao = G.EDICOES.filter(function (e) { return new Date(e.iso + "T23:59:59") > new Date(); })[0] || null;
   G.HORARIO_PROX = "Fórum 10h00 · Gala 19h00";
 
   /* ---------- layout ---------- */
@@ -132,8 +134,10 @@
 
   /* ---------- countdown ---------- */
   $$("[data-countdown]").forEach(function (cd) {
-    if (DEPOIS) { cd.className = "thanks rv in"; cd.innerHTML = "<b>Obrigado, Luanda!</b><span>A edição " + esc(ANO) + " terminou. A pré-reserva para " + esc(G.proximoAno) + " já está aberta.</span>"; return; }
-    var target = new Date(E.inicio || "2026-12-17T08:30:00+01:00");
+    var PX = G.proxEdicao;
+    if (DEPOIS && !PX) { cd.className = "thanks rv in"; cd.innerHTML = "<b>Obrigado, Luanda!</b><span>A edição " + esc(ANO) + " terminou. A pré-reserva para " + esc(G.proximoAno) + " já está aberta.</span>"; return; }
+    var target = DEPOIS ? new Date(PX.iso + "T10:00:00") : new Date(E.inicio || "2026-12-17T08:30:00+01:00");
+    if (DEPOIS) cd.setAttribute("data-label", "Próxima edição: " + PX.nome + " · " + PX.data);
     cd.innerHTML = ["dias", "horas", "min", "seg"].map(function (l) { return "<div><b>--</b><small>" + l + "</small></div>"; }).join("");
     var bs = $$("b", cd), pad = function (n) { return (n < 10 ? "0" : "") + n; };
     var t = function () {

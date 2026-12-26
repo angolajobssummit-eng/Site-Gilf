@@ -219,6 +219,17 @@
   if (G.depois) { document.getElementById("prox").hidden = false; document.getElementById("edsHome").innerHTML = G.edicoesHTML(true); document.getElementById("horProx").textContent = G.HORARIO_PROX + " em cada edição."; }
   document.getElementById("ctaWa").href = G.wa;
   [].forEach.call(document.querySelectorAll(".yrN"), function (e) { e.textContent = G.proximoAno; });
+  if (G.depois && G.EDICOES.length) {
+    var hero = document.querySelector(".hero"), px = G.proxEdicao || G.EDICOES[0];
+    hero.querySelector(".pill").innerHTML = "<i></i> GiLF " + esc(G.proximoAno) + " · " + G.EDICOES.length + " edições · " + G.EDICOES.length + " países";
+    hero.querySelector(".hero__theme").textContent = "Conectando Angola ao Mundo: " + G.EDICOES.map(function (e) { return e.cidade; }).join(" · ") + ". Fórum às 10h00 e Gala Prémios Líderes Angola às 19h00, em cada edição.";
+    hero.querySelector(".facts").innerHTML = G.EDICOES.map(function (e) { return '<div class="fact">' + G.ic("pin") + '<span><small>Edição ' + e.n + " · " + esc(e.cidade) + "</small>" + esc(e.data.replace(/ de (\d{4})$/, "")) + "</span></div>"; }).join("");
+    var lab = hero.querySelector("[data-countdown]"); if (lab && lab.getAttribute("data-label")) lab.insertAdjacentHTML("beforebegin", '<p class="cd__lab">' + esc(lab.getAttribute("data-label")) + "</p>");
+    var gb = hero.querySelector(".actions .btn--ghost"); if (gb) { gb.href = "https://gilf-evento.com/#/gilf"; gb.textContent = "Bilhetes 2027"; gb.target = "_blank"; gb.rel = "noopener"; }
+    document.getElementById("heroPortraits").innerHTML = G.EDICOES.map(function (e, i) {
+      return '<a class="portrait rv in d' + (i + 1) + (i === 0 ? " portrait--tall" : "") + '" href="pre-reserva.html"><img src="' + esc(e.img) + '" alt="' + esc(e.nome) + '"><figcaption><span class="badge">Edição ' + e.n + "</span><b>" + esc(e.nome) + "</b><span>" + esc(e.data) + "</span></figcaption></a>";
+    }).join("");
+  }
   if (G.depois) {
     var hc = document.getElementById("heroCta"); hc.href = G.cta[0]; hc.textContent = G.cta[1];
     var cb = document.getElementById("ctaBuy"); cb.href = G.cta[0]; cb.textContent = G.cta[1];

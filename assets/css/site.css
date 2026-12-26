@@ -877,3 +877,5 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
 }
 .edx-nav a, .edx-tl__i, .mags a, .edx-names a, .edx-gal a { text-decoration: none; }
 .mags a * { text-decoration: none; }
+.cd__lab { margin: 34px 0 -26px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-l); }
+a.portrait { display: block; text-decoration: none; }
